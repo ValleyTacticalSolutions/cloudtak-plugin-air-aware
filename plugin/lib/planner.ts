@@ -193,7 +193,7 @@ export async function computePlan(map: MLMap, layers: AirAwareLayers): Promise<P
             if (inFlight || overlapsArea(f, range)) hazards.push(f);
         }
     } catch {
-        warnings.push('The UAS Facility Map could not be read for this area.');
+        warnings.push('The UAS Facility Map could not be read for this area, so it is not known whether LAANC or a waiver is needed. Check the FAA UAS Facility Map before flight.');
     }
     cells.sort((a, b) => a.ceilingFt - b.ceilingFt);
     const lowestGrid = cells.length ? cells[0].ceilingFt : undefined;
@@ -373,6 +373,7 @@ export function clearPlan(): void {
     state.plan.picking = false;
     state.plan.result = undefined;
     state.plan.computing = false;
+    state.plan.authNumber = undefined;
     clearWeather();
     if (runtime.map) runtime.map.getCanvas().style.cursor = '';
     runtime.layers?.setPlanHazards({ type: 'FeatureCollection', features: [] });
